@@ -1,0 +1,10 @@
+data/
+__pycache__/
+*.pyc
+.venv/
+backend/.venv/
+node_modules/
+dist/
+_zip_inspect/
+*.db-journal
+.DS_Store
