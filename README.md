@@ -1,49 +1,36 @@
-# DocPilot AI
+# DocPilot
 
-Yapay zekâ destekli kurumsal doküman ve süreç yönetim platformu.
+**DocPilot**, kurumsal süreç ve doküman yönetimi için tasarlanmış, Agentic AI yaklaşımını kullanan bir konsept projedir.
 
-## Mimari
+## Proje hakkında
 
-- **Frontend:** React + Vite (UI)
-- **Backend:** FastAPI + SQLite + `python-docx`
-- **Seed:** `seed/DocPilot_AI_Dummy_QMS_Paketi.zip` → açılışta `data/documents` + SQLite
-- **Provider:** `LocalDocumentProvider` (demo) / `SharePointDocumentProvider` (gelecek)
+DocPilot, kurumsal dokümanlar üzerinde yalnızca soru-cevap üretmek yerine; verilen talimatları ilgili dokümanlarla eşleştirir, olası tutarsızlıkları inceler ve değişiklik önerileri hazırlar. Öneriler, yetkili bir kullanıcı onaylamadan dokümanlara uygulanmaz.
 
-> Yapay zekâ önerir, insan onaylar, sistem her değişikliği kayıt altına alır.
+## Öne çıkan yetenekler
 
-## Kurulum
+- Merkezi doküman havuzu
+- Kaynak referanslı AI süreç asistanı
+- Dokümanlar arasında çelişki analizi
+- Şablon ve format kontrolü
+- Toplu revizyon önerileri
+- Değişikliklerin olası etkisini analiz etme
+- İnsan onayına dayalı revizyon yönetimi
+- Audit log ve işlem geçmişi
 
-```bash
-# Python bağımlılıkları
-cd backend
-python -m pip install -r requirements.txt
-cd ..
+## Örnek kullanım
 
-# Node bağımlılıkları
-npm install
-```
+Kullanıcı, “Tüm dokümanlarda ‘Kalite Birimi’ ifadesini ‘Kalite Güvence Birimi’ olarak değiştir” talimatını verir.
 
-## Çalıştırma
+DocPilot ilgili dokümanları tarar, değişiklik önerilerini ve kaynak referanslarını hazırlar, olası etkileri gösterir. Yetkili kullanıcı onay vermeden dokümanlarda değişiklik yapılmaz.
 
-İki terminal:
+## Yapay zekâ yaklaşımı
 
-```bash
-# API (ZIP seed + SQLite + Word parse)
-npm run dev:api
+Kaynak referanslı yanıtlar ile çok adımlı analiz akışlarını bir araya getiren Agentic AI yaklaşımı benimsenmiştir. İnsan onayı, doküman değişiklik sürecinin temel kontrol noktasıdır.
 
-# UI
-npm run dev
-```
+## Entegrasyon yaklaşımı
 
-- UI: http://localhost:5173  
-- API: http://127.0.0.1:8000/docs  
+Platform; SharePoint, QDMS ve benzeri kurumsal sistemlerle API üzerinden entegre çalışabilecek şekilde tasarlanmıştır.
 
-İlk API açılışında 21 Word dokümanı otomatik aktarılır.
+## Geliştirici
 
-## Demo komutu
-
-Toplu Güncelleme ekranında:
-
-> Tüm dokümanlarda 'Kalite Birimi' ifadesini 'Kalite Güvence Birimi' olarak değiştir.
-
-Sistem aktif dokümanları tarar, öneri üretir; onay sonrası yeni revizyon `data/drafts` altına yazılır (üzerine yazma yok).
+**Nida Akdoğan**
